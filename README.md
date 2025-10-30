@@ -38,30 +38,22 @@ nexora_assign/
 
 ## Screenshots
 
-![Application Demo](./screenshots/demo.png)
-*Application overview showing the main interface*
-
-![Login Page](./screenshots/login.png)
+![Login Page](./frontend/src/assets/Screenshot%202025-10-30%20165511.png)
 *User login interface*
 
-![Register Page](./screenshots/register.png)
+![Register Page](./frontend/src/assets/Screenshot%202025-10-30%20165453.png)
 *User registration interface*
 
-![Products Page](./screenshots/products.png)
+![Products Page](./frontend/src/assets/Screenshot%202025-10-30%20165301.png)
 *Product browsing page with FakeStore API integration*
 
-![Cart Page](./screenshots/cart.png)
+![Cart Page](./frontend/src/assets/Screenshot%202025-10-30%20165321.png)
 *Shopping cart management interface*
 
-![Invoice Page](./screenshots/invoice.png)
+![Invoice Page](./frontend/src/assets/Screenshot%202025-10-30%20165434.png)
 *Generated invoice with GST details*
 
 ## Backend Setup
-
-### Prerequisites
-- Node.js (v14 or higher)
-- MongoDB Atlas account or local MongoDB installation
-- npm package manager
 
 ### Installation Steps
 
@@ -153,7 +145,7 @@ Add a product to the user's cart.
 
 **Headers:**
 ```
-Authorization: Bearer <jwt_token>
+Authorization: <jwt_token>
 ```
 
 **Request Body:**
@@ -187,7 +179,7 @@ Retrieve user's cart with calculated totals.
 
 **Headers:**
 ```
-Authorization: Bearer <jwt_token>
+Authorization: <jwt_token>
 ```
 
 **Response:**
@@ -211,7 +203,7 @@ Remove a product from the cart.
 
 **Headers:**
 ```
-Authorization: Bearer <jwt_token>
+Authorization: <jwt_token>
 ```
 
 **Parameters:**
@@ -233,7 +225,7 @@ Generate checkout invoice with GST details.
 
 **Headers:**
 ```
-Authorization: Bearer <jwt_token>
+Authorization: <jwt_token>
 ```
 
 **Response:**
@@ -255,10 +247,6 @@ Authorization: Bearer <jwt_token>
 ```
 
 ## Frontend Setup
-
-### Prerequisites
-- Node.js (v14 or higher)
-- npm package manager
 
 ### Installation Steps
 
@@ -325,47 +313,6 @@ npm run preview
 npm run lint
 ```
 
-## Features
-
-### Backend Features
-- **User Authentication**: JWT-based authentication system
-- **Password Security**: Bcrypt password hashing
-- **Cart Management**: Add, remove, and view cart items
-- **External API Integration**: FakeStore API for product data
-- **Invoice Generation**: Automatic GST number generation
-- **Error Handling**: Comprehensive error handling middleware
-- **CORS Support**: Cross-origin resource sharing enabled
-- **Request Logging**: Detailed request logging with timestamps
-
-### Frontend Features
-- **Responsive Design**: Mobile-first responsive interface
-- **User Authentication**: Login and registration forms
-- **Product Browsing**: Integration with FakeStore API
-- **Cart Management**: Add/remove items, quantity management
-- **Invoice Generation**: Detailed invoice with GST information
-- **Token Management**: Automatic JWT token handling
-- **Navigation**: Single-page application with React routing
-
-## Dependencies
-
-### Backend Dependencies
-- **express**: Web framework for Node.js
-- **mongoose**: MongoDB object modeling
-- **bcryptjs**: Password hashing
-- **jsonwebtoken**: JWT implementation
-- **cors**: Cross-origin resource sharing
-- **dotenv**: Environment variable management
-- **axios**: HTTP client for external API calls
-- **body-parser**: Request body parsing middleware
-
-### Frontend Dependencies
-- **react**: UI library
-- **react-dom**: React DOM rendering
-- **react-router-dom**: Client-side routing
-- **axios**: HTTP client for API communication
-- **vite**: Build tool and development server
-- **tailwindcss**: Utility-first CSS framework
-
 ## API Integration
 
 The application integrates with the [FakeStore API](https://fakestoreapi.com/) to fetch product information. Products are retrieved in real-time when users browse the catalog, and product details are stored in the cart for invoice generation.
@@ -410,24 +357,3 @@ The application integrates with the [FakeStore API](https://fakestoreapi.com/) t
 - MongoDB connection uses Mongoose ODM
 - All API responses include appropriate HTTP status codes
 - Error handling provides detailed error messages for debugging
-
-## Troubleshooting
-
-### Common Issues
-
-1. **MongoDB Connection Error**
-   - Verify your MONGO_URI in the .env file
-   - Ensure your MongoDB Atlas cluster is running
-   - Check network access settings in MongoDB Atlas
-
-2. **JWT Token Errors**
-   - Ensure JWT_SECRET is set in your .env file
-   - Check token expiration (24 hours by default)
-
-3. **CORS Issues**
-   - Verify the frontend URL matches the backend CORS configuration
-   - Check that the API_BASE_URL in frontend matches your backend URL
-
-4. **Port Conflicts**
-   - Change the PORT in your .env file if 3000 is already in use
-   - Update the API_BASE_URL in frontend if you change the backend port
